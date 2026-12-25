@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Banking System — Account demo — Shreya Yadav</title><meta name="description" content="Java Banking System — Account demo demo by Shreya Yadav, B.Tech CSE Graphic Era University.">
+<style>:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--text:#eef1ff;--muted:#a7b0d4;--accent:#7c6cff;--accent2:#00d4a6;--border:#27315c;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a2a72 0,transparent 60%),var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{max-width:1000px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-weight:800}.logo span{color:var(--accent2)}
+main{max-width:1000px;margin:auto;padding:22px 18px 40px}h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:18px 0 10px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:680px}.badge{display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--accent2);font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:16px}textarea{min-height:130px;resize:vertical}
+button{min-height:50px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),#5a4bff);color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}button.secondary{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.chip{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card2);cursor:pointer;min-height:44px}.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.result{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}.stat b{font-size:28px;display:block;color:var(--accent2)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin-top:10px;font-size:15px}.bar{height:16px;background:var(--card2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}footer{border-top:1px solid var(--border);padding:24px 18px;text-align:center;color:var(--muted)}footer a{color:var(--accent2)}a{color:var(--accent2)}</style></head><body>
+<header><div class="nav"><div class="logo">🏦 Java Banking System <span>by Shreya</span></div><a href="https://shreya2k26.github.io/developer-portfolio/">Portfolio</a></div></header>
+<main><span class="badge">Live portfolio demo</span><h1>Java Banking System — Account demo</h1><p class="lead">Deposit, withdraw, and check your balance with input validation and a transaction history. This browser demo mirrors the Java console program in the repo (Account class with deposit/withdraw); a Spring Boot API is planned, not yet built.</p>
+<div class="stats"><div class="stat"><b id="bal">₹0</b>Balance</div><div class="stat"><b id="dep">₹0</b>Total deposited</div><div class="stat"><b id="wd">₹0</b>Total withdrawn</div></div>
+<section class="card"><label for="amt">Amount (₹)</label><input id="amt" type="number" min="1" placeholder="e.g. 500">
+<button id="deposit">Deposit</button> <button class="secondary" id="withdraw">Withdraw</button> <button class="secondary" id="reset">Reset</button>
+<div class="result" id="msg">Account opened for Shreya Yadav. Demo balance is saved in your browser.</div>
+<div id="hist"></div></section></main>
+<footer>Built by <b>Shreya Yadav</b> — B.Tech CSE, Graphic Era University, Dehradun (Class of 2030)<br>
+<a href="https://github.com/Shreya2k26/java-banking-system">GitHub repo</a> · <a href="https://shreya2k26.github.io/developer-portfolio/">Portfolio</a> · <a href="https://www.linkedin.com/in/shreya-yadav-1b396a410/">LinkedIn</a></footer>
+<script>let s=JSON.parse(localStorage.getItem('bankDemo')||'{"bal":0,"dep":0,"wd":0,"hist":[]}');
+const $=id=>document.getElementById(id);const fmt=n=>'₹'+n.toLocaleString('en-IN');
+function render(){$('bal').textContent=fmt(s.bal);$('dep').textContent=fmt(s.dep);$('wd').textContent=fmt(s.wd);
+$('hist').innerHTML=s.hist.length?'<table><tr><th>Type</th><th>Amount</th><th>Balance after</th></tr>'+s.hist.slice().reverse().map(h=>`<tr><td>${h.t}</td><td>${fmt(h.a)}</td><td>${fmt(h.b)}</td></tr>`).join('')+'</table>':'';
+localStorage.setItem('bankDemo',JSON.stringify(s));}
+function amt(){const n=parseFloat($('amt').value);if(isNaN(n)||n<=0){$('msg').textContent='Enter a valid amount greater than 0.';return null;}return n;}
+$('deposit').onclick=()=>{const n=amt();if(n===null)return;s.bal+=n;s.dep+=n;s.hist.push({t:'Deposit',a:n,b:s.bal});$('msg').textContent='Deposited '+fmt(n)+'. New balance: '+fmt(s.bal);render();};
+$('withdraw').onclick=()=>{const n=amt();if(n===null)return;if(n>s.bal){$('msg').textContent='Insufficient balance. Available: '+fmt(s.bal);return;}s.bal-=n;s.wd+=n;s.hist.push({t:'Withdraw',a:n,b:s.bal});$('msg').textContent='Withdrew '+fmt(n)+'. New balance: '+fmt(s.bal);render();};
+$('reset').onclick=()=>{s={bal:0,dep:0,wd:0,hist:[]};$('msg').textContent='Account reset to ₹0.';render();};
+render();</script></body></html>
